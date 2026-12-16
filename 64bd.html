@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="64BD - বাংলাদেশের ৬৪ জেলা ও থানাভিত্তিক পোস্ট ওয়েবসাইট">
+<title>64BD</title>
+<style>
+  :root { --green:#0f6b4f; --green-d:#0a4a37; --bg:#f4f7f6; --card:#fff; --text:#1d2b26; --muted:#6b7a74; --line:#dfe7e3; --accent:#e8a33d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Noto Sans Bengali", "Hind Siliguri", "Kalpurush", system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--green); text-decoration:none; }
+  header { background:var(--green); color:#fff; position:sticky; top:0; z-index:10; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:12px 0; flex-wrap:wrap; gap:8px; }
+  .logo { font-size:22px; font-weight:700; color:#fff; letter-spacing:.5px; }
+  .logo span { color:var(--accent); }
+  nav a { color:#fff; margin-left:14px; font-size:15px; opacity:.9; }
+  nav a.active, nav a:hover { opacity:1; text-decoration:underline; }
+  main { min-height:70vh; padding:20px 0 40px; }
+  h1 { font-size:22px; margin:6px 0 14px; }
+  h2 { font-size:18px; margin:22px 0 10px; color:var(--green-d); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .post-title { font-weight:700; font-size:17px; margin:0 0 6px; }
+  .post-meta { font-size:13px; color:var(--muted); margin-bottom:8px; }
+  .tag { display:inline-block; background:#e6f2ed; color:var(--green-d); border-radius:999px; padding:2px 10px; font-size:12px; margin-right:6px; }
+  .post-body { white-space:pre-wrap; font-size:15px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px,1fr)); gap:10px; }
+  .stat { display:flex; justify-content:space-between; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font-size:15px; cursor:pointer; }
+  .stat:hover { border-color:var(--green); }
+  .stat b { color:var(--green-d); }
+  .total { font-size:18px; background:var(--green); color:#fff; border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .total b { font-size:24px; }
+  .form-row { margin-bottom:14px; }
+  label { display:block; font-weight:600; margin-bottom:5px; font-size:15px; }
+  select, input, textarea { width:100%; font:inherit; font-size:15px; padding:10px 12px; border:1px solid #c9d6d0; border-radius:8px; background:#fff; color:var(--text); }
+  textarea { min-height:140px; resize:vertical; }
+  .filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:14px; }
+  button { background:var(--green); color:#fff; border:0; border-radius:8px; padding:11px 22px; font:inherit; font-size:16px; cursor:pointer; }
+  button:hover { background:var(--green-d); }
+  .btn-ghost { background:#fff; color:var(--green); border:1px solid var(--green); }
+  .notice { background:#fff7e6; border:1px solid #f2d59b; color:#6d4c10; border-radius:8px; padding:10px 12px; font-size:14px; margin-bottom:14px; }
+  .ok { background:#e7f6ee; border:1px solid #a9dcc2; color:#17583d; border-radius:8px; padding:10px 12px; margin-bottom:14px; }
+  .empty { color:var(--muted); padding:20px; text-align:center; background:var(--card); border:1px dashed var(--line); border-radius:10px; }
+  .hidden { display:none !important; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border-radius:8px; overflow:hidden; font-size:15px; }
+  th, td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:#eef5f1; color:var(--green-d); }
+  footer { background:var(--green-d); color:#d7e6df; padding:22px 0; font-size:14px; }
+  footer .links a { color:#fff; margin-right:16px; }
+  footer p { margin:8px 0 0; color:#a9c4b8; }
+  .info p { margin:0 0 10px; }
+  @media (max-width:600px) { nav a { margin-left:10px; font-size:14px; } .logo { font-size:19px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="logo">64<span>BD</span></div>
+    <nav>
+      <a href="#home" data-link="home">হোম</a>
+      <a href="#post" data-link="post">পোস্ট করুন</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="page-home" class="page">
+    <h1>সর্বশেষ প্রকাশিত পোস্ট</h1>
+    <div class="total">মোট পোস্ট: <b id="home-total">০</b></div>
+
+    <h2>জেলা ও থানাভিত্তিক পোস্ট</h2>
+    <div id="home-district-stats" class="grid"></div>
+
+    <div id="home-thana-box" class="hidden">
+      <h2 id="home-thana-title"></h2>
+      <div id="home-thana-stats" class="grid"></div>
+    </div>
+
+    <h2>সর্বশেষ পোস্ট</h2>
+    <div id="home-latest"></div>
+  </section>
+
+  <!-- POST FORM -->
+  <section id="page-post" class="page hidden">
+    <h1>পোস্ট করুন</h1>
+    <form id="post-form" class="card" autocomplete="off">
+      <div class="form-row">
+        <label for="p-district">জেলা নির্বাচন করুন</label>
+        <select id="p-district" required></select>
+      </div>
+      <div class="form-row">
+        <label for="p-thana">থানা / উপজেলা নির্বাচন করুন</label>
+        <select id="p-thana" required disabled><option value="">আগে জেলা নির্বাচন করুন</option></select>
+      </div>
+      <div class="form-row">
+        <label for="p-subject">বিষয় নির্বাচন করুন</label>
+        <select id="p-subject" required></select>
+      </div>
+      <div class="form-row">
+        <label for="p-details">বিস্তারিত</label>
+        <textarea id="p-details" required maxlength="3000" placeholder="পরিচয় তুলে ধরুন, যেমন নাম, গ্রাম, ডাকঘর, ইউনিয়ন ইত্যাদি"></textarea>
+      </div>
+      <div id="post-msg"></div>
+      <button type="submit">Post Submit</button>
+    </form>
+  </section>
+
+  <!-- READ POSTS -->
+  <section id="page-read" class="page hidden">
+    <h1>পোস্ট পড়ুন</h1>
+    <div class="filters">
+      <div>
+        <label for="f-district">জেলা</label>
+        <select id="f-district"></select>
+      </div>
+      <div>
+        <label for="f-thana">থানা</label>
+        <select id="f-thana" disabled><option value="">সব থানা</option></select>
+      </div>
+      <div>
+        <label for="f-subject">বিষয়</label>
+        <select id="f-subject"></select>
+      </div>
+    </div>
+    <div class="total" style="font-size:15px" id="read-count"></div>
+    <div id="read-list"></div>
+  </section>
+
+  <!-- INFO PAGES (footer) -->
+  <section id="page-info" class="page hidden info">
+    <h1 id="info-title"></h1>
+    <div class="card" id="info-body"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="#sitemap">Sitemap</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact Us</a>
+      <a href="#terms">Terms and Conditions</a>
+    </div>
+    <p>© ২০২৬ 64BD। বাংলাদেশের ৬৪ জেলার পোস্ট ওয়েবসাইট।</p>
+  </div>
+</footer>
+
+<script>
+/* ================= DATA: ৬৪ জেলা ও থানা/উপজেলা ================= */
+const DISTRICTS = {
+  "ঢাকা": ["ধামরাই","দোহার","কেরানীগঞ্জ","নবাবগঞ্জ","সাভার","ক্যান্টনমেন্ট","গুলশান","ধানমন্ডি","মোহাম্মদপুর","মিরপুর","উত্তরা","তেজগাঁও","রমনা","লালবাগ","কোতোয়ালী","সূত্রাপুর","যাত্রাবাড়ী","ডেমরা","শাহজাহানপুর","কদমতলী","সবুজবাগ","খিলগাঁও","বাড্ডা","পল্লবী","দারুসসালাম","মতিঝিল","হাজারীবাগ"],
+  "গাজীপুর": ["গাজীপুর সদর","কালিয়াকৈর","কালীগঞ্জ","কাপাসিয়া","শ্রীপুর"],
+  "নারায়ণগঞ্জ": ["নারায়ণগঞ্জ সদর","আড়াইহাজার","বন্দর","রূপগঞ্জ","সোনারগাঁও","বৈদ্যের বাজার"],
+  "নরসিংদী": ["নরসিংদী সদর","বেলাবো","মনোহরদী","পলাশ","রায়পুরা","শিবপুর"],
+  "মুন্সিগঞ্জ": ["মুন্সিগঞ্জ সদর","গজারিয়া","লৌহজং","সিরাজদিখান","শ্রীনগর","টঙ্গিবাড়ী"],
+  "মাদারীপুর": ["মাদারীপুর সদর","কালকিনি","রাজৈর","শিবচর"],
+  "শরীয়তপুর": ["শরীয়তপুর সদর","ভেদরগঞ্জ","ডামুড্যা","গোসাইরহাট","জাজিরা","নড়িয়া"],
+  "গোপালগঞ্জ": ["গোপালগঞ্জ সদর","কাশিয়ানী","কোটালীপাড়া","মুকসুদপুর","টুঙ্গিপাড়া"],
+  "কিশোরগঞ্জ": ["কিশোরগঞ্জ সদর","ভৈরব","হোসেনপুর","ইটনা","কটিয়াদি","কুলিয়ারচর","করিমগঞ্জ","মিঠামইন","নিকলী","পাকুন্দিয়া","তাড়াইল","অষ্টগ্রাম","বাজিতপুর"],
+  "টাঙ্গাইল": ["টাঙ্গাইল সদর","মির্জাপুর","ঘাটাইল","সখিপুর","ভুয়াপুর","দেলদুয়ার","বাসাইল","গোপালপুর","মধুপুর","নাগরপুর","ধনবাড়ী","কালিহাতী"],
+  "মানিকগঞ্জ": ["মানিকগঞ্জ সদর","সিংগাইর","শিবালয়","ঘিওর","সাটুরিয়া","হরিরামপুর","দৌলতপুর"],
+  "রাজবাড়ী": ["রাজবাড়ী সদর","বালিয়াকান্দি","গোয়ালন্দ","পাংশা","কালুখালী"],
+  "ফরিদপুর": ["ফরিদপুর সদর","আলফাডাঙ্গা","বোয়ালমারী","চরভদ্রাসন","মধুখালী","নগরকান্দা","সদরপুর","সালথা"],
+  "চট্টগ্রাম": ["বোয়ালখালী","পটিয়া","রাঙ্গুনিয়া","সন্দ্বীপ","চন্দনাইশ","সীতাকুণ্ড","হাটহাজারী","ফটিকছড়ি","বাঁশখালী","লোহাগাড়া","মীরসরাই","আনোয়ারা","সাতকানিয়া","রাউজান","কর্ণফুলী","পাহাড়তলী","চান্দগাঁও","খুলশী","বায়েজিদ","ডবলমুরিং"],
+  "কক্সবাজার": ["কক্সবাজার সদর","চকরিয়া","টেকনাফ","উখিয়া","রামু","পেকুয়া","মহেশখালী","কুতুবদিয়া","ঈদগাঁও"],
+  "বান্দরবান": ["বান্দরবান সদর","লামা","নাইক্ষ্যংছড়ি","আলীকদম","রোয়াংছড়ি","রুমা","থানচি"],
+  "রাঙামাটি": ["রাঙামাটি সদর","কাপ্তাই","কাউখালী","বাঘাইছড়ি","বরকল","লংগদু","রাজস্থলী","বিলাইছড়ি","জুরাছড়ি","নানিয়ারচর"],
+  "খাগড়াছড়ি": ["খাগড়াছড়ি সদর","দীঘিনালা","পানছড়ি","লক্ষ্মীছড়ি","মহালছড়ি","মাটিরাঙ্গা","রামগড়","মানিকছড়ি"],
+  "ফেনী": ["ফেনী সদর","সোনাগাজী","ফুলগাজী","পরশুরাম","ছাগলনাইয়া","দাগনভূঞা"],
+  "নোয়াখালী": ["নোয়াখালী সদর","চাটখিল","সোনাইমুড়ী","কোম্পানীগঞ্জ","বেগমগঞ্জ","হাতিয়া","সুবর্ণচর","কবিরহাট","সেনবাগ"],
+  "লক্ষ্মীপুর": ["লক্ষ্মীপুর সদর","রায়পুর","রামগঞ্জ","রামগতি","কমলনগর"],
+  "চাঁদপুর": ["চাঁদপুর সদর","হাজীগঞ্জ","শাহরাস্তি","মতলব উত্তর","মতলব দক্ষিণ","ফরিদগঞ্জ","হাইমচর","কচুয়া"],
+  "কুমিল্লা": ["কুমিল্লা সদর","চৌদ্দগ্রাম","দাউদকান্দি","বরুড়া","লাকসাম","মুরাদনগর","নাঙ্গলকোট","তিতাস","মেঘনা","মনোহরগঞ্জ","হোমনা","চান্দিনা","দেবিদ্বার","বুড়িচং","লালমাই","মনোহরগঞ্জ"],
+  "ব্রাহ্মণবাড়িয়া": ["ব্রাহ্মণবাড়িয়া সদর","আখাউড়া","নবীনগর","বাঞ্ছারামপুর","বিজয়নগর","কসবা","নাসিরনগর","সরাইল","আশুগঞ্জ"],
+  "রাজশাহী": ["রাজশাহী সদর","বাগমারা","বাঘা","চারঘাট","দুর্গাপুর","গোদাগাড়ী","মোহনপুর","পবা","পুঠিয়া","তানোর"],
+  "নাটোর": ["নাটোর সদর","সিংড়া","বড়াইগ্রাম","বাগাতিপাড়া","লালপুর","গুরুদাসপুর","নলডাঙ্গা"],
+  "চাঁপাইনবাবগঞ্জ": ["চাঁপাইনবাবগঞ্জ সদর","শিবগঞ্জ","নাচোল","গোমস্তাপুর","ভোলাহাট"],
+  "নওগাঁ": ["নওগাঁ সদর","রাণীনগর","আত্রাই","মহাদেবপুর","পত্নীতলা","ধামইরহাট","নিয়ামতপুর","মান্দা","সাপাহার","পোরশা","বদলগাছী"],
+  "পাবনা": ["পাবনা সদর","ঈশ্বরদী","আটঘরিয়া","সুজানগর","চাটমোহর","ভাঙ্গুড়া","বেড়া","ফরিদপুর","সাঁথিয়া"],
+  "বগুড়া": ["বগুড়া সদর","শেরপুর","সারিয়াকান্দি","শাজাহানপুর","গাবতলী","সোনাতলা","কাহালু","আদমদীঘি","ধুনট","নন্দীগ্রাম","শিবগঞ্জ","দুপচাঁচিয়া"],
+  "জয়পুরহাট": ["জয়পুরহাট সদর","আক্কেলপুর","কালাই","ক্ষেতলাল","পাঁচবিবি"],
+  "সিরাজগঞ্জ": ["সিরাজগঞ্জ সদর","কামারখন্দ","কাজীপুর","রায়গঞ্জ","শাহজাদপুর","তাড়াশ","উল্লাপাড়া","চৌহালী","বেলকুচি"],
+  "খুলনা": ["খুলনা সদর","দিঘলিয়া","ডুমুরিয়া","ফুলতলা","পাইকগাছা","রূপসা","দাকোপ","বটিয়াঘাটা","কয়রা","তেরখাদা"],
+  "বাগেরহাট": ["বাগেরহাট সদর","চিতলমারী","ফকিরহাট","কচুয়া","মোল্লাহাট","মংলা","মোড়েলগঞ্জ","রামপাল","শরণখোলা"],
+  "সাতক্ষীরা": ["সাতক্ষীরা সদর","কলারোয়া","তালা","কালীগঞ্জ","আশাশুনি","দেবহাটা","শ্যামনগর"],
+  "যশোর": ["যশোর সদর","অভয়নগর","বাঘারপাড়া","চৌগাছা","ঝিকরগাছা","কেশবপুর","মণিরামপুর","শার্শা","সারশা"],
+  "ঝিনাইদহ": ["ঝিনাইদহ সদর","হরিণাকুণ্ডু","কালীগঞ্জ","কোটচাঁদপুর","মহেশপুর","শৈলকুপা"],
+  "মাগুরা": ["মাগুরা সদর","মহম্মদপুর","শালিখা","শ্রীপুর"],
+  "নড়াইল": ["নড়াইল সদর","লোহাগড়া","কালিয়া"],
+  "কুষ্টিয়া": ["কুষ্টিয়া সদর","কুমারখালী","খোকসা","মিরপুর","ভেড়ামারা","দৌলতপুর"],
+  "চুয়াডাঙ্গা": ["চুয়াডাঙ্গা সদর","আলমডাঙ্গা","দামুড়হুদা","জীবননগর"],
+  "মেহেরপুর": ["মেহেরপুর সদর","গাংনী","মুজিবনগর"],
+  "বরিশাল": ["বরিশাল সদর","বাকেরগঞ্জ","বাবুগঞ্জ","উজিরপুর","মুলাদী","বানারীপাড়া","গৌরনদী","আগৈলঝাড়া","মেহেন্দিগঞ্জ","হিজলা"],
+  "ভোলা": ["ভোলা সদর","বুরহানউদ্দিন","চরফ্যাশন","লালমোহন","তজুমদ্দিন","মনপুরা","দৌলতখান"],
+  "ঝালকাঠি": ["ঝালকাঠি সদর","কাঁঠালিয়া","নলছিটি","রাজাপুর"],
+  "পটুয়াখালী": ["পটুয়াখালী সদর","বাউফল","দশমিনা","গলাচিপা","কলাপাড়া","মির্জাগঞ্জ","দুমকি","রাঙ্গাবালী"],
+  "পিরোজপুর": ["পিরোজপুর সদর","ইন্দুরকানী","ভান্ডারিয়া","কাউখালী","মঠবাড়িয়া","নাজিরপুর","নেছারাবাদ"],
+  "বরগুনা": ["বরগুনা সদর","আমতলী","বামনা","বেতাগী","পাথরঘাটা","তালতলী"],
+  "সিলেট": ["সিলেট সদর","বিয়ানীবাজার","বালাগঞ্জ","বিশ্বনাথ","কোম্পানীগঞ্জ","দক্ষিণ সুরমা","ফেঞ্চুগঞ্জ","গোয়াইনঘাট","জৈন্তাপুর","কানাইঘাট","ওসমানীনগর"],
+  "মৌলভীবাজার": ["মৌলভীবাজার সদর","কুলাউড়া","বড়লেখা","রাজনগর","জুড়ী","কমলগঞ্জ","শ্রীমঙ্গল"],
+  "হবিগঞ্জ": ["হবিগঞ্জ সদর","আজমিরীগঞ্জ","বাহুবল","বানিয়াচং","চুনারুঘাট","লাখাই","মাধবপুর","নবীগঞ্জ","শায়েস্তাগঞ্জ"],
+  "সুনামগঞ্জ": ["সুনামগঞ্জ সদর","বিশ্বম্ভরপুর","ছাতক","দোয়ারাবাজার","জগন্নাথপুর","দিরাই","ধর্মপাশা","জামালগঞ্জ","শাল্লা","তাহিরপুর","মধ্যনগর"],
+  "রংপুর": ["রংপুর সদর","পীরগাছা","কাউনিয়া","মিঠাপুকুর","পীরগঞ্জ","গঙ্গাচড়া","তারাগঞ্জ","বদরগঞ্জ"],
+  "দিনাজপুর": ["দিনাজপুর সদর","বিরল","বীরগঞ্জ","বোচাগঞ্জ","চিরিরবন্দর","নবাবগঞ্জ","ফুলবাড়ী","হাকিমপুর","ঘোড়াঘাট","পার্বতীপুর","কাহারোল","খানসামা","বিরামপুর"],
+  "গাইবান্ধা": ["গাইবান্ধা সদর","সাদুল্লাপুর","সুন্দরগঞ্জ","গোবিন্দগঞ্জ","পলাশবাড়ী","সাঘাটা","ফুলছড়ি"],
+  "কুড়িগ্রাম": ["কুড়িগ্রাম সদর","উলিপুর","চিলমারী","রাজারহাট","রৌমারী","নাগেশ্বরী","ভুরুঙ্গামারী","ফুলবাড়ী","রাজিবপুর"],
+  "লালমনিরহাট": ["লালমনিরহাট সদর","আদিতমারী","হাতীবান্ধা","পাটগ্রাম","কালীগঞ্জ"],
+  "নীলফামারী": ["নীলফামারী সদর","সৈয়দপুর","ডিমলা","ডোমার","জলঢাকা","কিশোরগঞ্জ"],
+  "পঞ্চগড়": ["পঞ্চগড় সদর","দেবীগঞ্জ","বোদা","আটোয়ারী","তেতুলিয়া"],
+  "ঠাকুরগাঁও": ["ঠাকুরগাঁও সদর","পীরগঞ্জ","বালিয়াডাঙ্গী","হরিপুর","রানীশংকৈল"],
+  "ময়মনসিংহ": ["ময়মনসিংহ সদর","ভালুকা","গফরগাঁও","গৌরীপুর","হালুয়াঘাট","ঈশ্বরগঞ্জ","মুক্তাগাছা","ফুলবাড়িয়া","ফুলপুর","নান্দাইল","ত্রিশাল","তারাকান্দা","ধোবাউড়া"],
+  "জামালপুর": ["জামালপুর সদর","বকশীগঞ্জ","দেওয়ানগঞ্জ","ইসলামপুর","মাদারগঞ্জ","মেলান্দহ","সরিষাবাড়ী"],
+  "নেত্রকোণা": ["নেত্রকোণা সদর","কলমাকান্দা","মদন","মোহনগঞ্জ","পূর্বধলা","আটপাড়া","বারহাট্টা","কেন্দুয়া","খালিয়াজুরী","দুর্গাপুর"],
+  "শেরপুর": ["শেরপুর সদর","নকলা","নালিতাবাড়ী","ঝিনাইগাতী","শ্রীবরদী"]
+};
+
+/* মহানগর/সিটি করপোরেশনের থানা — মূল তালিকার সাথে যুক্ত হয় */
+const METRO = {
+  "ঢাকা": ["ক্যান্টনমেন্ট","চকবাজার","দক্ষিণখান","কলাবাগান","কামরাঙ্গীরচর","খিলক্ষেত","লালবাগ","মালিবাগ","মিরপুর মডেল","পল্টন","রামপুরা","শাহআলী","শাহবাগ","তেজগাঁও শিল্পাঞ্চল","উত্তরখান","উত্তরা পশ্চিম","উত্তরা পূর্ব","বনানী","মুগদা","ভাটারা","কাফরুল","ওয়ারী","বিমানবন্দর","গেন্ডারিয়া","ভাসানটেক","মগবাজার","আদাবর","সেগুনবাগিচা","নিউমার্কেট","বংশাল","দনিয়া","হাতিরঝিল","মোহাম্মদপুর","রূপনগর","কোতোয়ালী"],
+  "চট্টগ্রাম": ["কোতোয়ালী","পাথরঘাটা","বন্দর","পতেঙ্গা","হালিশহর","চকবাজার","আকবরশাহ","সদরঘাট","পাঁচলাইশ","ইপিজেড","ডবলমুরিং","খুলশী"],
+  "খুলনা": ["খালিশপুর","সোনাডাঙ্গা","খানজাহান আলী","দৌলতপুর","কোতোয়ালী"],
+  "রাজশাহী": ["বোয়ালিয়া","রাজপাড়া","মতিহার","শাহ মখদুম","কোতোয়ালী"],
+  "সিলেট": ["জালালাবাদ","মোগলাবাজার","শাহপরান","কোতোয়ালী"],
+  "বরিশাল": ["কোতোয়ালী","বন্দর"],
+  "রংপুর": ["কোতোয়ালী","তাজহাট"],
+  "ময়মনসিংহ": ["কোতোয়ালী"]
+};
+Object.keys(METRO).forEach(function (d) {
+  DISTRICTS[d] = Array.from(new Set(DISTRICTS[d].concat(METRO[d])));
+});
+
+const SUBJECTS = ["ভেজাল পণ্য","চোরাচালান ব্যবসায়ী","মাদকদ্রব্য ব্যবসায়ী","অনলাইন জুয়াড়ি"];
+const STORE_KEY = "64bd_posts_v1";
+
+/* ================= HELPERS ================= */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bn = (n) => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const fmtDate = (iso) => { const d = new Date(iso); return bn(`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`) + " — " + bn(String(d.getHours()).padStart(2,"0")) + ":" + bn(String(d.getMinutes()).padStart(2,"0")); };
+const DISTRICT_NAMES = Object.keys(DISTRICTS);
+
+function loadPosts() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; }
+}
+function savePosts(list) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch {}
+}
+let posts = loadPosts();
+
+function fillSelect(sel, items, first) {
+  sel.innerHTML = (first !== undefined ? `<option value="">${first}</option>` : "") +
+    items.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+
+/* ================= ROUTING ================= */
+const PAGES = ["home","post","read","info"];
+function route() {
+  const hash = location.hash.replace("#","") || "home";
+  const infoMap = {
+    sitemap: ["Sitemap", `<p>হোম — <a href="#home">হোম পেজ</a></p><p>পোস্ট করুন — <a href="#post">পোস্ট করুন</a></p><p>পোস্ট পড়ুন — <a href="#read">পোস্ট পড়ুন</a></p><p>About — <a href="#about">About</a></p><p>Contact Us — <a href="#contact">Contact Us</a></p><p>Terms and Conditions — <a href="#terms">Terms and Conditions</a></p>`],
+    about: ["About", `<p>64BD একটি পাবলিক পোস্ট ওয়েবসাইট। বাংলাদেশের ৬৪ জেলা ও প্রতিটি থানা/উপজেলাভিত্তিক তথ্য এখানে পাওয়া যায়।</p><p>যে কেউ লগইন ছাড়াই পোস্ট পড়তে ও পোস্ট করতে পারবেন।</p>`],
+    contact: ["Contact Us", `<p>আপনার মতামত, অভিযোগ বা তথ্য জানাতে আমাদের সাথে যোগাযোগ করুন।</p><p>ইমেইল: <i>আপনার ইমেইল ঠিকানা এখানে লিখুন</i></p>`],
+    terms: ["Terms and Conditions", `<p>১. পোস্টের বিষয়বস্তু সত্য ও যাচাইযোগ্য হতে হবে।</p><p>২. মিথ্যা, মানহানিকর, সহিংসতা বা অশ্লীল তথ্য পোস্ট করা নিষিদ্ধ।</p><p>৩. ওয়েবসাইট কর্তৃপক্ষ অনুপযুক্ত পোস্ট সরিয়ে দেওয়ার অধিকার রাখে।</p><p>৪. এই ওয়েবসাইটে প্রকাশিত পোস্টের দায়ভার পোস্টকারীর।</p>`]
+  };
+  if (infoMap[hash]) {
+    document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+    $("page-info").classList.remove("hidden");
+    $("info-title").textContent = infoMap[hash][0];
+    $("info-body").innerHTML = infoMap[hash][1];
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+    window.scrollTo(0,0);
+    return;
+  }
+  const page = PAGES.includes(hash) ? hash : "home";
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  $("page-" + page).classList.remove("hidden");
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.link === page));
+  if (page === "home") renderHome();
+  if (page === "read") renderRead();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ================= HOME ================= */
+function countBy(filterFn) { return posts.filter(filterFn).length; }
+
+function renderHome() {
+  $("home-total").textContent = bn(posts.length);
+
+  // জেলা অনুযায়ী সংখ্যা, বেশি পোস্ট উপরে
+  const districtStats = DISTRICT_NAMES
+    .map(d => ({ name: d, count: countBy(p => p.district === d) }))
+    .sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, "bn"));
+  $("home-district-stats").innerHTML = districtStats.map(d =>
+    `<div class="stat" data-district="${esc(d.name)}"><span>${esc(d.name)}</span><b>${bn(d.count)}</b></div>`
+  ).join("");
+
+  document.querySelectorAll("#home-district-stats .stat").forEach(el => {
+    el.onclick = () => showDistrictThanas(el.dataset.district);
+  });
+
+  const latest = [...posts].sort((a,b) => b.date.localeCompare(a.date)).slice(0, 10);
+  $("home-latest").innerHTML = latest.length ? latest.map(postCard).join("") :
+    `<div class="empty">এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি করুন!</div>`;
+}
+
+function showDistrictThanas(district) {
+  $("home-thana-box").classList.remove("hidden");
+  const total = countBy(p => p.district === district);
+  $("home-thana-title").textContent = `${district} জেলা — মোট পোস্ট: ${bn(total)}`;
+  const thanas = DISTRICTS[district].map(t => ({ name: t, count: countBy(p => p.district === district && p.thana === t) }))
+    .sort((a,b) => b.count - a.count || a.name.localeCompare(b.name, "bn"));
+  $("home-thana-stats").innerHTML = thanas.map(t =>
+    `<div class="stat" data-district="${esc(district)}" data-thana="${esc(t.name)}"><span>${esc(t.name)}</span><b>${bn(t.count)}</b></div>`
+  ).join("");
+  document.querySelectorAll("#home-thana-stats .stat").forEach(el => {
+    el.onclick = () => { location.hash = "read"; setTimeout(() => {
+      $("f-district").value = el.dataset.district; fillThanaFilter(); $("f-thana").value = el.dataset.thana; renderRead(); }, 0); };
+  });
+  $("home-thana-box").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ================= POST CARD ================= */
+function postCard(p) {
+  return `<div class="card">
+    <div class="post-title">${esc(p.subject_title || p.subject)}</div>
+    <div class="post-meta">
+      <span class="tag">${esc(p.district)} জেলা</span>
+      <span class="tag">${esc(p.thana)}</span>
+      <span class="tag">${esc(p.subject)}</span>
+      · ${fmtDate(p.date)}
+    </div>
+    <div class="post-body">${esc(p.details)}</div>
+  </div>`;
+}
+
+/* ================= POST FORM ================= */
+function initPostForm() {
+  fillSelect($("p-district"), DISTRICT_NAMES, "জেলা নির্বাচন করুন");
+  fillSelect($("p-subject"), SUBJECTS, "বিষয় নির্বাচন করুন");
+  $("p-district").onchange = () => {
+    const d = $("p-district").value;
+    if (!d) { $("p-thana").innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`; $("p-thana").disabled = true; return; }
+    fillSelect($("p-thana"), DISTRICTS[d], "থানা / উপজেলা নির্বাচন করুন");
+    $("p-thana").disabled = false;
+  };
+  $("post-form").onsubmit = (e) => {
+    e.preventDefault();
+    const district = $("p-district").value, thana = $("p-thana").value,
+          subject = $("p-subject").value, details = $("p-details").value.trim();
+    const msg = $("post-msg");
+    if (!district || !thana || !subject || !details) {
+      msg.innerHTML = `<div class="notice">সব ঘর পূরণ করুন।</div>`; return;
+    }
+    posts.push({ id: Date.now() + "" + Math.random().toString(36).slice(2,6), district, thana, subject, details, date: new Date().toISOString() });
+    savePosts(posts);
+    e.target.reset();
+    $("p-thana").innerHTML = `<option value="">আগে জেলা নির্বাচন করুন</option>`; $("p-thana").disabled = true;
+    msg.innerHTML = `<div class="ok">আপনার পোস্ট প্রকাশিত হয়েছে। পোস্ট পড়ুন পেজে দেখতে পাবেন।</div>`;
+  };
+}
+
+/* ================= READ / FILTER ================= */
+function initReadFilters() {
+  fillSelect($("f-district"), DISTRICT_NAMES, "সব জেলা");
+  fillSelect($("f-subject"), SUBJECTS, "সব বিষয়");
+  $("f-district").onchange = () => { fillThanaFilter(); renderRead(); };
+  $("f-thana").onchange = renderRead;
+  $("f-subject").onchange = renderRead;
+}
+function fillThanaFilter() {
+  const d = $("f-district").value;
+  if (!d) { $("f-thana").innerHTML = `<option value="">সব থানা</option>`; $("f-thana").disabled = true; return; }
+  fillSelect($("f-thana"), DISTRICTS[d], "সব থানা");
+  $("f-thana").disabled = false;
+}
+function renderRead() {
+  const d = $("f-district").value, t = $("f-thana").value, s = $("f-subject").value;
+  const list = posts
+    .filter(p => !d || p.district === d)
+    .filter(p => !t || p.thana === t)
+    .filter(p => !s || p.subject === s)
+    .sort((a,b) => b.date.localeCompare(a.date));
+
+  let label = "মোট পোস্ট: " + bn(list.length);
+  if (d) label = `${d} জেলা — মোট পোস্ট: ${bn(countBy(p => p.district === d))}` + (t ? ` | ${t} — ${bn(countBy(p => p.district===d && p.thana===t))}` : "");
+  $("read-count").textContent = label;
+
+  $("read-list").innerHTML = list.length ? list.map(postCard).join("") :
+    `<div class="empty">কোনো পোস্ট পাওয়া যায়নি।</div>`;
+}
+
+/* ================= INIT ================= */
+initPostForm();
+initReadFilters();
+route();
+</script>
+</body>
+</html>
